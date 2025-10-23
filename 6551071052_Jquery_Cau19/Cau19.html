@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câu 19 - Mua vé xem phim</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+  <table border="1" cellpadding="5">
+    <tr>
+      <th colspan="2">Mua vé</th>
+    </tr>
+    <tr>
+      <td>Tên khách hàng:</td>
+      <td><input type="text" id="customer"></td>
+    </tr>
+    <tr>
+      <td>Ngày chiếu:</td>
+      <td><input type="date" id="date"></td>
+    </tr>
+    <tr>
+      <td>Phim</td>
+      <td>
+        <select id="movie">
+          <option value="">-----</option>
+          <option value="Yêu em bất chấp">Yêu em bất chấp</option>
+          <option value="Tháng năm rực rỡ">Tháng năm rực rỡ</option>
+          <option value="Và em sẽ đến">Và em sẽ đến</option>
+          <option value="Chuyện ma lúc 3h sáng">Chuyện ma lúc 3h sáng</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Suất chiếu</td>
+      <td>
+        <select id="time">
+          <option value="">-----</option>
+          <option value="45000">9h-12h : 45.000đ</option>
+          <option value="45000">13h-16h : 45.000đ</option>
+          <option value="55000">17h-20h : 55.000đ</option>
+          <option value="35000">22h-2h : 35.000đ</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Phòng chiếu</td>
+      <td>
+        <select id="room">
+          <option value="">-----</option>
+          <option value="1.0">Đồng (x1.0)</option>
+          <option value="1.2">Bạc (x1.2)</option>
+          <option value="1.5">Vàng (x1.5)</option>
+          <option value="2.0">Kim Cương (x2.0)</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Ghế</td>
+      <td>
+        <select id="seat" multiple size="3">
+          <option value="Ghế 1">Ghế 1</option>
+          <option value="Ghế 2">Ghế 2</option>
+          <option value="Ghế 3">Ghế 3</option>
+          <option value="Ghế 4">Ghế 4</option>
+        </select>
+        <br><small>(Giữ Ctrl để chọn nhiều ghế)</small>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" align="center">
+        <button id="buy">Mua vé</button>
+      </td>
+    </tr>
+  </table>
+
+  <div id="result" style="display:none; margin-top:20px; border:1px solid black; padding:10px;">
+    <h3>Thông tin vé</h3>
+    <div id="ticketInfo"></div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      $("#buy").click(function () {
+        const name = $("#customer").val().trim();
+        const date = $("#date").val();
+        const movie = $("#movie").val();
+        const price = parseFloat($("#time").val());
+        const roomFactor = parseFloat($("#room").val());
+        const seats = $("#seat").val();
+
+        if (!name || !date || !movie || !price || !roomFactor || !seats) {
+          alert("Vui lòng nhập đầy đủ thông tin!");
+          return;
+        }
+
+        const ticketPrice = price * roomFactor;
+        const total = ticketPrice * seats.length;
+
+        let seatInfo = "";
+        seats.forEach(s => {
+          seatInfo += `<tr><td>${s}</td><td>${ticketPrice.toLocaleString()} đ</td></tr>`;
+        });
+
+        $("#ticketInfo").html(`
+          <p><strong>Khách hàng:</strong> ${name}</p>
+          <p><strong>Ngày chiếu:</strong> ${date}</p>
+          <p><strong>Phim:</strong> ${movie}</p>
+          <p><strong>Giá suất:</strong> ${price.toLocaleString()} đ</p>
+          <p><strong>Phòng chiếu:</strong> ${$("#room option:selected").text()}</p>
+          <table border="1" cellpadding="4">
+            <tr><th>Ghế</th><th>Giá vé</th></tr>
+            ${seatInfo}
+          </table>
+          <p><strong>Tổng tiền:</strong> ${total.toLocaleString()} đ</p>
+        `);
+
+        $("#result").show();
+      });
+    });
+  </script>
+</body>
+</html>

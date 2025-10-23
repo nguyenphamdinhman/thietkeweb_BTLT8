@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cau16</title>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script>
+        function checkEmail(email) {
+            const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRe.test(email);
+        }
+        function checkDate(date) {
+            const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+            return dateRe.test(date);
+        }
+        $(document).ready(function () {
+            $("#butadd").click(function () {
+                const name = $("#name").val().trim();
+                const email = $("#email").val().trim();
+                const birthdate = $("#date").val().trim();
+                if (name === "" || email === "" || birthdate === "") {
+                    alert("Nhap day du thong tin.");
+                    return;
+                }
+                if (!checkEmail(email)) {
+                    alert("Email khong hop le.");
+                    return;
+                }
+                if (!checkDate(birthdate)) {
+                    alert("Ngay khong hop le");
+                    return;
+                }
+                $("#output tbody").append(`
+                    <tr>
+                        <td><input type='checkbox' class='selectRow'></td>
+                        <td>${name}</td>
+                        <td>${email}</td>
+                        <td>${birthdate}</td>
+                    </tr>
+                `);
+                $("#name").val('');
+                $("#email").val('');
+                $("#date").val('');
+            });
+                $("#butdelete").click(function () {
+                    $("#output tbody").find("input.selectRow:checked").each(function () {
+                        $(this).closest("tr").remove();
+                    });
+                });
+            });
+    </script>
+</head>
+
+<body>
+    <h1>Quản Lý Thông Tin User</h1>
+    <input type="text" id="name" placeholder="Name"></input>
+    <input type="text" id="email" placeholder="Email Address"></input>
+    <input type="date" id="date" placeholder="Birthdate"></input>
+    <button type="button" id="butadd">Add Row</button><br>
+    <table border='1' id="output">
+            <thead>
+                <tr>
+            <th>Select</th>
+            <th>Họ và tên</th>
+            <th>Email</th>
+            <th>Ngày sinh</th>
+            </tr>
+            </thead>
+            <tbody>
+            </tbody>
+    </table>
+    <button type="button" id="butdelete">Delete Row</button>
+</body>
+
+</html>
